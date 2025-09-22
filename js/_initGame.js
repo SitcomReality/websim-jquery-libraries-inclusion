@@ -1,4 +1,4 @@
-function initGame() {
+export function initGame() {
   canvas = document.getElementById('game-canvas');
   ctx = canvas.getContext('2d');
   
