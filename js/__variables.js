@@ -22,4 +22,4 @@ window.gameState = {
 };
 
 // Make variables available globally
-export default {};
+// export default {};
