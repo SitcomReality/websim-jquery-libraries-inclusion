@@ -1,18 +1,18 @@
 // Game variables
-let canvas;
-let ctx;
-let cart;
-let landscape;
-let camera;
+window.canvas = null;
+window.ctx = null;
+window.cart = null;
+window.landscape = null;
+window.camera = null;
 
-let tickCounter = 0;
+window.tickCounter = 0;
 
-let straightCounter = 0;
-let curveCounter = 0;
+window.straightCounter = 0;
+window.curveCounter = 0;
 
-let currentCurveIsPositive = Math.random() < 0.5 ? true : false;;
+window.currentCurveIsPositive = Math.random() < 0.5 ? true : false;;
 
-let gameState = {
+window.gameState = {
     isPaused:true,	// only changed within gameLoop() based on this.setPaused
 	setPaused:true, // set by the pause button, checked in gameLoop()
 	cartCurrentOrientation:0, // 0 = pointing up, 90 = facing right, 180 = down, 270 = left. The background should always be moving in the opposite direction of this.
@@ -20,3 +20,6 @@ let gameState = {
 	currentLocationX: 0,
 	currentLocationY: 0,
 };
+
+// Make variables available globally
+export { canvas, ctx, cart, landscape, camera, tickCounter, straightCounter, curveCounter, currentCurveIsPositive, gameState };

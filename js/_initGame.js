@@ -1,15 +1,15 @@
 export function initGame() {
-  canvas = document.getElementById('game-canvas');
-  ctx = canvas.getContext('2d');
+  window.canvas = document.getElementById('game-canvas');
+  window.ctx = canvas.getContext('2d');
   
   // Set canvas size
   canvas.width = window.innerWidth;
   canvas.height = window.innerHeight;
   
   // Create game objects:
-  cart = new Cart();
-  landscape = new Landscape();
-  camera = new Camera();
+  window.cart = new Cart();
+  window.landscape = new Landscape();
+  window.camera = new Camera();
   camera.setZoom(70);
   
   // Set initial game state
