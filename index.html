@@ -4,7 +4,22 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Game</title>
+    <link rel="stylesheet" href="css/treasuretracks.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <!-- Load core game scripts as plain scripts so they define globals (Cart, Landscape, Camera, etc.) -->
+    <script src="js/__variables.js"></script>
+    <script src="js/__settings.js"></script>
+    <script src="js/_NOISEFUNCTIONS.js"></script>
+    <script src="js/_Camera.js"></script>
+    <script src="js/_Landscape.js"></script>
+    <script src="js/_Cart.js"></script>
+    <script src="js/_drawGame.js"></script>
+    <script src="js/_updateCart.js"></script>
+    <script src="js/_checkCollisions.js"></script>
+    <script src="js/_updateCamera.js"></script>
+    <script src="js/_handleInput.js"></script>
+    <script src="js/_GUIFUNCTIONS.js"></script>
+    <script src="js/_gameLoop.js"></script>
 </head>
 <body>
     <canvas id="game-canvas"></canvas>
@@ -67,7 +82,6 @@
     </div>
 
     <script type="module">
-        import './js/__variables.js';
         import { initGame } from './js/_initGame.js';
         
         // Set canvas size after DOM is loaded
