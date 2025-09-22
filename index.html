@@ -1,3 +1,87 @@
-<!-- ...existing content... -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
-<!-- ...existing content... --><script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</head>
+<body>
+    <canvas id="game-canvas"></canvas>
+    <div class="html-gui">
+        <button id="playPauseBtn" class="btn" onclick="togglePlayPause()">Play/Pause</button>
+        <br><br>
+        <label for="zoomLevel">Zoom Level:</label>
+        <input type="range" id="zoomLevel" min="1" max="100" value="50">
+        <br><br>
+        <label for="cartSizeChange">Cart Size:</label>
+        <input type="range" id="cartSizeChange" min="0.1" max="3" step="0.1" value="1">
+        <br><br>
+        <label for="baseCartSpeed">Cart Speed:</label>
+        <input type="range" id="baseCartSpeed" min="0.1" max="10" step="0.1" value="1">
+        <br><br>
+        <label for="baseCartSize">Base Cart Size:</label>
+        <input type="range" id="baseCartSize" min="5" max="50" value="10">
+        <br><br>
+        <label for="baseCartWidth">Cart Width Ratio:</label>
+        <input type="range" id="baseCartWidth" min="0.1" max="2" step="0.1" value="0.7">
+        <br><br>
+        <label for="gameTicksPerSecond">Game Ticks/Second:</label>
+        <input type="range" id="gameTicksPerSecond" min="1" max="120" value="60">
+        <br><br>
+        <label for="cameraZoomMax">Camera Zoom Max:</label>
+        <input type="range" id="cameraZoomMax" min="50" max="1000" value="400">
+        <br><br>
+        <label for="gridSize">Grid Size:</label>
+        <input type="range" id="gridSize" min="1" max="20" value="1">
+        <br><br>
+        <label for="generationNoiseLayer1Frequency">Noise Layer 1 Frequency:</label>
+        <input type="range" id="generationNoiseLayer1Frequency" min="0.0001" max="0.1" step="0.0001" value="0.002">
+        <br><br>
+        <label for="generationNoiseLayer1Amplitude">Noise Layer 1 Amplitude:</label>
+        <input type="range" id="generationNoiseLayer1Amplitude" min="0.1" max="5" step="0.1" value="1.5">
+        <br><br>
+        <label for="generationNoiseLayer1Octaves">Noise Layer 1 Octaves:</label>
+        <input type="range" id="generationNoiseLayer1Octaves" min="1" max="8" value="1">
+        <br><br>
+        <label for="generationNoiseLayer1Strength">Noise Layer 1 Strength:</label>
+        <input type="range" id="generationNoiseLayer1Strength" min="0" max="1" step="0.1" value="0.9">
+        <br><br>
+        <label for="generationNoiseLayer2Frequency">Noise Layer 2 Frequency:</label>
+        <input type="range" id="generationNoiseLayer2Frequency" min="0.0001" max="0.1" step="0.0001" value="0.01">
+        <br><br>
+        <label for="generationNoiseLayer2Amplitude">Noise Layer 2 Amplitude:</label>
+        <input type="range" id="generationNoiseLayer2Amplitude" min="0.1" max="5" step="0.1" value="3.5">
+        <br><br>
+        <label for="generationNoiseLayer2Octaves">Noise Layer 2 Octaves:</label>
+        <input type="range" id="generationNoiseLayer2Octaves" min="1" max="8" value="1">
+        <br><br>
+        <label for="generationNoiseLayer2Strength">Noise Layer 2 Strength:</label>
+        <input type="range" id="generationNoiseLayer2Strength" min="0" max="1" step="0.1" value="0.7">
+        <br><br>
+        <label for="generationNoiseLayer2DisplacementX">Noise Layer 2 Displacement X:</label>
+        <input type="range" id="generationNoiseLayer2DisplacementX" min="0" max="100" value="13">
+        <br><br>
+        <label for="generationNoiseLayer2DisplacementY">Noise Layer 2 Displacement Y:</label>
+        <input type="range" id="generationNoiseLayer2DisplacementY" min="0" max="100" value="17">
+    </div>
+
+    <script type="module">
+        import { initGame } from './js/_initGame.js';
+        
+        // Set canvas size after DOM is loaded
+        function resizeCanvas() {
+            const canvas = document.getElementById('game-canvas');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+        
+        // Initialize the game
+        initGame();
+    </script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>

@@ -1,7 +1,8 @@
-
 function gameLoop() {
 	if (gameState.setPaused === true) {
 		gameState.isPaused = true;
+		// Still request next frame when paused to allow resuming
+		setTimeout(gameLoop, 100);
 		return;
 	}
 	if (gameState.setPaused === false) {
@@ -30,7 +31,6 @@ function gameLoop() {
 			curveCounter++;
 		}
 		
-		
 		if (Math.random() < 0.5) {
 			gameState.cartCurrentOrientation++;
 		}
@@ -47,28 +47,10 @@ function gameLoop() {
 	}
 	
 	// Draw the game
-		//console.time('Total Execution Time');
-	
-		//console.time('landscape.move(dx, dy)');
 	landscape.move(dx, dy);
-		//console.timeEnd('landscape.move(dx, dy)');
-	
-		//console.time('camera.update()');
-	//camera.update();
-		//console.timeEnd('camera.update()');
-
-		//console.time('landscape.draw()');
 	landscape.draw();
-		//console.timeEnd('landscape.draw()');
-	
-		//console.time('cart.draw()');
 	cart.draw();
-		//console.timeEnd('cart.draw()');
-	
-		//console.timeEnd('Total Execution Time');
 	
 	// Request the next animation frame
-	//requestAnimationFrame(gameLoop);
 	setTimeout(gameLoop, 1000 / setting_gameTicksPerSecond);
-	
 }

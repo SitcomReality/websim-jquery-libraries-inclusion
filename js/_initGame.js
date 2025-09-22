@@ -1,13 +1,19 @@
 function initGame() {
   canvas = document.getElementById('game-canvas');
   ctx = canvas.getContext('2d');
+  
+  // Set canvas size
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  
   // Create game objects:
   cart = new Cart();
   landscape = new Landscape();
   camera = new Camera();
   camera.setZoom(70);
   
-  
+  // Set initial game state
+  gameState.setPaused = false;
   
   $("#zoomLevel").val(camera.zoomLevel);
   
@@ -31,6 +37,6 @@ function initGame() {
 	$("#generationNoiseLayer2DisplacementX").val(setting_generationNoiseLayer2DisplacementX);
 	$("#generationNoiseLayer2DisplacementY").val(setting_generationNoiseLayer2DisplacementY);
   
+  // Start the game loop
   gameLoop();
-  
-}	
+}
