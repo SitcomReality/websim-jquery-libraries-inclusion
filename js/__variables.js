@@ -22,4 +22,4 @@ window.gameState = {
 };
 
 // Make variables available globally
-export { canvas, ctx, cart, landscape, camera, tickCounter, straightCounter, curveCounter, currentCurveIsPositive, gameState };
+export default {};
